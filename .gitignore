@@ -1,0 +1,51 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.env
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.corecoder_history
+.rayfolio_history
+.researchmind_history
+.DS_Store
+dist/
+.pytest_cache/
+.tmp/
+
+# Local research data and generated indexes
+workspace_experiments/
+papers/
+.paperagent_index/
+.paperagent_library/
+.rayfolio_index/
+.rayfolio_library/
+.researchmind_index/
+.researchmind_library/
+*.faiss
+*.pkl
+
+# OS/editor noise
+.idea/
+.vscode/
+
+# Frontend build & dependencies
+node_modules/
+frontend/dist/
+
+# Private settings, generated data and local fonts
+.env.*
+!.env.example
+*.tsbuildinfo
+*.sqlite*
+*.db
+*.log
+*.pem
+*.key
+/font/*.ttf

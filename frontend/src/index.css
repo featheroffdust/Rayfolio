@@ -1,0 +1,592 @@
+@import url("https://rsms.me/inter/inter.css");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Anthropic Serif Web Text";
+  src: url("../../font/AnthropicSerifWebText.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans SC Light";
+  src: url("../../font/NotoSansSC-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    /* 界面背景与边框 */
+    --background: 210 40% 98.0392%;          /* #F8FAFC 全局底色 / 顶栏 */
+    --surface: 0 0% 100%;                    /* #FFFFFF 文档 / 卡片 / 输入框 */
+    --surface-muted: 210 40% 98.0392%;       /* #F8FAFC 工具栏背景 */
+    --surface-canvas: 210 40% 96.0784%;      /* #F1F5F9 侧边栏 / 画布底色 */
+    --border: 214.2857 31.8182% 91.3725%;    /* #E2E8F0 细边框 / 分割线 */
+    --input: var(--border);
+
+    /* 文字排版色（严格对齐参考图规范） */
+    --foreground: 215 13.7931% 34.1176%;     /* #4B5563 未选中 / 常规导航 / 主体文本 */
+    --muted: 210 40% 96.0784%;               /* #F1F5F9 */
+    --muted-foreground: var(--foreground);    /* 未选中项统一使用 #4B5563 */
+    --selected-foreground: #1E293B;          /* #1E293B 选中 / 标题 / 激活态文本 */
+    --subtle-foreground: #64748B;            /* #64748B 辅助文本 / 页码 / 说明 */
+    --disabled-foreground: #94A3B8;          /* #94A3B8 未开放 / 禁用 / 极次要标签 */
+
+    /* 品牌与状态色 */
+    --primary: 221.2121 83.1933% 53.3333%;   /* #2563EB 主题蓝 / 激活标记 */
+    --primary-foreground: 0 0% 100%;
+    --link-foreground: #3B82F6;              /* #3B82F6 亮蓝 / 标签与链接 */
+    --ring: var(--primary);
+
+    --secondary: 214.7368 90.4762% 95.8824%; /* #EBF3FE 选中项浅蓝底色 */
+    --secondary-foreground: 217.2414 32.5843% 17.451%; /* #1E293B */
+    --accent: var(--secondary);
+    --accent-foreground: var(--secondary-foreground);
+
+    /* 选中胶囊与液态玻璃 */
+    --selected-fill: #EBF3FE;
+    --selected-border: rgb(37 99 235 / 22%); /* 补齐浅蓝胶囊在 #F1F5F9 上的边缘界限 */
+    --selected-highlight: rgb(255 255 255 / 80%);
+    --glass-fill: rgb(255 255 255 / 76%);
+    --selection-shadow: 0 1px 2px rgb(37 99 235 / 8%), 0 2px 8px rgb(15 23 42 / 5%);
+    --popover-filter: blur(22px);
+
+    /* 面板层级 */
+    --panel-header: #F8FAFC;
+    --panel-sidebar: #F1F5F9;
+    --panel-inspector: #F8FAFC;
+    --panel-tabbar: #F1F5F9;
+    --panel-toolbar: #F8FAFC;
+    --panel-agent: #FFFFFF;
+    --panel-console: #F8FAFC;
+
+    /* 对话气泡 */
+    --chat-user-bg: #EBF3FE;
+    --chat-user-border: #CFE2FD;
+    --chat-user-fg: #1E293B;
+    --chat-ai-bg: #F5F6F8;
+    --chat-ai-border: #E2E8F0;
+
+    /* 浅蓝标签按钮（当前论文 / 已就绪等） */
+    --softblue-bg: #EBF3FE;
+    --softblue-hover: #DBEAFE;
+    --softblue-border: #BFDBFE;
+    --softblue-fg: #2563EB;
+  }
+
+  .dark {
+    --background: 222 18% 10%;
+    --foreground: 220 13% 91%;               /* #E5E7EB */
+
+    --surface: 220 17% 11.5%;
+    --surface-muted: 220 16% 13.5%;
+    --surface-canvas: 222 19% 7.8%;
+
+    --primary: 43 70% 76%;                   /* #EDD59F 夜间暖香槟金（与 logo_rayfolio_night #FAEDC8 同色系） */
+    --primary-text: 212 58% 65%;
+    --primary-foreground: 220 13% 91%;
+    --link-foreground: hsl(var(--primary-text));
+
+    --secondary: 41 22% 17%;
+    --secondary-foreground: 220 13% 91%;
+
+    --muted: 220 15% 16%;
+    --muted-foreground: 218 12% 74%;
+    --selected-foreground: #E5E7EB;
+    --subtle-foreground: #9CA3AF;
+    --disabled-foreground: #6B7280;
+    --glass-fill: rgb(255 255 255 / 11%);
+    --selected-fill: rgb(245 214 148 / 15%);
+    --selected-border: rgb(250 232 184 / 32%);
+    --selected-highlight: rgb(250 237 200 / 22%);
+    --selection-shadow: 0 1px 4px rgb(0 0 0 / 32%), 0 2px 10px rgb(245 208 138 / 7%);
+    --popover-filter: blur(22px) contrast(.4) brightness(.22);
+
+    --accent: 41 25% 18.5%;
+    --accent-foreground: 212 65% 84%;
+
+    --border: 220 14% 19.5%;
+    --input: 220 14% 21%;
+    --ring: 43 62% 64%;
+
+    --panel-header: #16191E;
+    --panel-sidebar: #191C22;
+    --panel-inspector: #1C2027;
+    --panel-tabbar: #14171C;
+    --panel-toolbar: #1B1F26;
+    --panel-agent: #171A20;
+    --panel-console: #14171C;
+
+    --chat-user-bg: #2B271F;
+    --chat-user-border: #4A4130;
+    --chat-user-fg: #E5E7EB;
+    --chat-ai-bg: #20242C;
+    --chat-ai-border: #2B303B;
+
+    --softblue-bg: #302B22;
+    --softblue-hover: #3B3428;
+    --softblue-border: #574B35;
+    --softblue-fg: #CFE3FC;
+  }
+}
+
+@layer base {
+  /* 修复原代码中的 `-` 语法错误 */
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    position: fixed;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    overflow: clip;
+    overscroll-behavior: none;
+  }
+
+  body {
+    @apply bg-background text-foreground text-[13px] leading-relaxed;
+    font-family: "Inter", "Noto Sans SC", "Noto Sans SC Light", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body,
+  .dark {
+    color: #E5E7EB;
+    letter-spacing: 0;
+  }
+}
+
+@layer components {
+  .pdf-sticky-note,
+  .pdf-sticky-pin {
+    --note-tint: color-mix(in srgb, var(--note-color) 70%, white);
+  }
+
+  .pdf-sticky-pin {
+    background-color: var(--note-tint);
+  }
+
+  .pdf-sticky-note {
+    @apply w-56 p-2 text-foreground;
+    --note-border: color-mix(in srgb, var(--note-tint) 60%, transparent);
+    --note-wash: color-mix(in srgb, var(--note-tint) 24%, var(--glass-fill));
+  }
+
+  .dark .pdf-sticky-note {
+    --note-wash: color-mix(in srgb, var(--note-tint) 10%, var(--glass-fill));
+  }
+
+  .pdf-sticky-note textarea {
+    @apply block w-full resize-none rounded border bg-surface p-1.5 text-[11.5px] text-foreground;
+    border-color: var(--note-border);
+    caret-color: color-mix(in srgb, var(--note-tint) 55%, currentColor);
+  }
+
+  .pdf-sticky-note textarea:focus {
+    border-color: var(--note-tint);
+    outline: 1px solid var(--note-border);
+  }
+
+  .pdf-sticky-submit {
+    @apply rounded px-2 py-0.5 text-[11px] font-medium text-neutral-950 transition-colors;
+    background-color: color-mix(in srgb, var(--note-tint) 82%, transparent);
+  }
+
+  .pdf-sticky-submit:hover {
+    background-color: var(--note-tint);
+  }
+}
+
+/* A single, continuous wallpaper sits behind the workspace, never above PDF pages. */
+.workspace-wallpaper {
+  position: absolute;
+  inset: -18px;
+  width: calc(100% + 36px);
+  height: calc(100% + 36px);
+  max-width: none;
+  object-fit: cover;
+  filter: blur(7px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.with-wallpaper {
+  --panel-header: hsl(var(--surface) / 64%);
+  --panel-sidebar: hsl(var(--surface) / 60%);
+  --panel-inspector: hsl(var(--surface) / 62%);
+  --panel-tabbar: hsl(var(--surface) / 56%);
+  --panel-toolbar: hsl(var(--surface) / 56%);
+  --panel-agent: hsl(var(--surface) / 68%);
+  --panel-console: hsl(var(--surface) / 64%);
+}
+
+.dark .with-wallpaper {
+  --muted-foreground: 218 14% 80%;
+}
+
+.dark .workspace-wallpaper {
+  filter: blur(7px) brightness(.52);
+}
+
+.with-wallpaper .bg-surface-canvas,
+.with-wallpaper .pdf-tools {
+  background-color: transparent;
+}
+
+.with-wallpaper .pdf-tools {
+  border-color: transparent;
+}
+
+/* 强化选中态：#1E293B 中等字重 + #EBF3FE 浅蓝底 + 1px 蓝调内描边（无布局抖动）+ #2563EB 激活图标 */
+/* Match the idle reading-mode and chat tabs, including on hover. */
+:root:not(.dark) .inactive-label:not(:disabled) {
+  color: hsl(var(--muted-foreground));
+  font-weight: 400;
+}
+
+.glass-selected,
+.glass-selected:hover {
+  color: var(--selected-foreground);
+  font-weight: 500;
+  background: var(--selected-fill);
+  border-color: transparent;
+  box-shadow:
+    inset 0 0 0 1px var(--selected-border),
+    inset 0 1px 0 var(--selected-highlight),
+    var(--selection-shadow);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.glass-selected svg {
+  color: var(--softblue-fg);
+}
+
+.optical-glass {
+  color: hsl(var(--foreground));
+  background: var(--note-wash, var(--glass-fill));
+  border: 0;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 75%),
+    0 2px 5px rgb(18 32 51 / 7%),
+    0 6px 20px rgb(18 32 51 / 9%);
+  -webkit-backdrop-filter: var(--popover-filter);
+  backdrop-filter: var(--popover-filter);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .optical-glass {
+    background-color: hsl(var(--surface));
+  }
+}
+
+.pdf-popover {
+  position: absolute;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  max-width: calc(100% - 16px);
+  max-height: calc(100% - 16px);
+  overflow: auto;
+  border-radius: 11px;
+  user-select: none;
+  overflow-anchor: none;
+}
+
+.pdf-popover:not(.pdf-sticky-note) {
+  width: max-content;
+}
+
+.pdf-popover input,
+.pdf-popover textarea {
+  user-select: text;
+}
+
+.glass-selected:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: -2px;
+}
+
+.pdf-hand .react-pdf__Page__textContent {
+  pointer-events: none;
+  user-select: none;
+}
+
+.pdf-hand.pdf-dragging {
+  cursor: grabbing;
+}
+
+@container (max-width: 768px) {
+  .pdf-tools > button {
+    padding-inline: 3px;
+  }
+}
+
+@container (max-width: 880px) {
+  .pdf-tool-label {
+    display: none;
+  }
+}
+
+@container (min-width: 690px) and (max-width: 880px) {
+  .pdf-tools > button:nth-child(-n + 3) .pdf-tool-label,
+  .pdf-tools > button[aria-pressed="true"] .pdf-tool-label {
+    display: inline;
+  }
+}
+
+/* Crisp IDE-grade thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.45);
+}
+
+/* Keep wide display LaTeX equations scrollable within compact agent cards */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+/* Apple-inspired frosted liquid-glass gray-shadow capsule for jumped outline headings */
+@keyframes appleGlassSpotlightIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.apple-glass-heading-spotlight {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(115, 125, 142, 0.17) 48%,
+    rgba(82, 92, 108, 0.23) 100%
+  );
+  border: 1px solid rgba(100, 110, 128, 0.38);
+  border-radius: 9px;
+  box-shadow:
+    0 12px 28px -4px rgba(32, 39, 52, 0.34),
+    0 4px 10px -2px rgba(32, 39, 52, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  animation: appleGlassSpotlightIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 1. 外层容器：清掉 gap，兜底色与面板接近，防止缩放时闪白缝 */
+.workspace-body {
+  display: flex;
+  gap: 0;
+  background-color: #d8dee6;
+}
+
+.dark .workspace-body {
+  background-color: #171a20;
+}
+
+.with-wallpaper .workspace-body {
+  background-color: transparent;
+}
+
+/* 2. 面板自身：不要两边都画黑框，统一去掉左右 border */
+.sidebar-left,
+.pdf-pane,
+.agent-panel {
+  border: none;
+}
+
+.pdf-pane {
+  isolation: isolate;
+}
+
+/* 顶栏与底栏只保留朝向内容区的单侧细线 */
+.top-header {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.dark .top-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bottom-statusbar {
+  border-top: 0;
+}
+
+.dark .bottom-statusbar {
+  border-top: 0;
+}
+
+/* 3. 中间拖拽条：视觉占 1px，伪元素扩出 7px 透明热区 */
+.resize-handle {
+  position: relative;
+  width: 0;
+  flex-shrink: 0;
+  background-color: transparent;
+  cursor: col-resize;
+  z-index: 10;
+}
+
+.dark .resize-handle {
+  background-color: transparent;
+}
+
+.resize-handle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -3px;
+  right: -3px;
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+
+/* Hover 或拖拽时才亮起反馈线，平时完全隐形 */
+.resize-handle:hover::after,
+.resize-handle[data-resize-handle-active]::after {
+  background-color: rgba(99, 102, 241, 0.35);
+}
+
+.dark .resize-handle:hover::after,
+.dark .resize-handle[data-resize-handle-active]::after {
+  background-color: rgba(250, 237, 200, 0.32);
+}
+
+/* 底部控制台展开时的横向 1px 拖拽条（7px 透明热区，消除展开态双线与缝隙） */
+.resize-handle-row {
+  position: relative;
+  height: 0;
+  flex-shrink: 0;
+  background-color: transparent;
+  cursor: row-resize;
+  z-index: 10;
+}
+
+.dark .resize-handle-row {
+  background-color: transparent;
+}
+
+.resize-handle-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -3px;
+  bottom: -3px;
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+
+.resize-handle-row:hover::after,
+.resize-handle-row[data-resize-handle-active]::after {
+  background-color: rgba(99, 102, 241, 0.35);
+}
+
+.dark .resize-handle-row:hover::after,
+.dark .resize-handle-row[data-resize-handle-active]::after {
+  background-color: rgba(250, 237, 200, 0.32);
+}
+
+.resize-handle-row + .bottom-statusbar {
+  border-top: none;
+}
+
+/* 方案 A：柔和深灰（替代纯黑模式） */
+/* Paper tone follows the PDF reader independently of the workbench theme. */
+.translation-reader {
+  --surface: 0 0% 100%;
+  --surface-canvas: 210 40% 96%;
+  --foreground: 215 25% 22%;
+  --muted-foreground: 215 14% 38%;
+  --primary-text: 221 83% 53%;
+  --muted: 210 30% 93%;
+  --border: 214 32% 91%;
+}
+
+.pdf-sepia-mode .translation-reader {
+  --foreground: 31 26% 21%;
+  --muted-foreground: 32 16% 36%;
+  --primary-text: 215 62% 39%;
+  --muted: 40 32% 85%;
+  --border: 43 20% 79%;
+}
+
+.pdf-dark-mode .translation-reader {
+  --foreground: 220 13% 91%;
+  --muted-foreground: 218 12% 74%;
+  --primary-text: 212 70% 73%;
+  --muted: 220 10% 22%;
+  --border: 220 9% 26%;
+}
+
+.pdf-dark-mode .translation-reader > section,
+.pdf-dark-mode .pdf-page-wrapper {
+  background-color: #202125;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.pdf-dark-mode .pdf-page-canvas {
+  filter: invert(0.86) hue-rotate(180deg) contrast(0.92) brightness(0.94) sepia(0.08);
+}
+
+/* 同步调暗 PDF 周围的滚动容器背景，消除“白框套黑纸”的割裂感 */
+.pdf-dark-mode .translation-reader,
+.pdf-dark-mode .pdf-scroll-container {
+  background-color: #16171A;
+}
+
+/* 方案 B：羊皮纸 / 暖白护眼（适配浅色三栏） */
+.pdf-sepia-mode .translation-reader > section,
+.pdf-sepia-mode .pdf-page-wrapper {
+  background-color: #F4EFE6;
+  border-color: #D8D0C2;
+}
+
+.pdf-sepia-mode .pdf-page-canvas {
+  mix-blend-mode: multiply;
+  filter: contrast(0.95);
+}
+
+.pdf-sepia-mode .translation-reader,
+.pdf-sepia-mode .pdf-scroll-container {
+  background-color: #E6E0D5;
+}
+@keyframes paper-anchor-flash {
+  0%, 100% { background-color: transparent; box-shadow: none; }
+  15%, 72% { background-color: rgb(250 204 21 / 26%); box-shadow: 0 0 0 2px rgb(245 158 11 / 80%); }
+}
+
+.paper-anchor-flash {
+  animation: paper-anchor-flash 3s ease-in-out;
+}
+

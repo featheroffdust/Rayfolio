@@ -1,0 +1,152 @@
+.translation-progress {
+  position: absolute;
+  z-index: 25;
+  top: 28px;
+  right: min(32px, 6%);
+  box-sizing: border-box;
+  width: min(228px, 92%);
+  height: 40px;
+  padding: 3px 9px 0;
+  background: hsl(var(--surface));
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border));
+  border-radius: 14px;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 7%);
+  white-space: nowrap;
+  --track-color: #77aff8;
+  --tip-color: #316bca;
+}
+
+.dark .translation-progress {
+  --track-color: #b89555;
+  --tip-color: #ffe2a2;
+}
+
+.translation-progress[data-status="done"] {
+  animation: translation-finish 400ms ease 2.2s forwards;
+}
+
+.translation-track {
+  position: relative;
+  height: 3px;
+  margin: 6px 5px 0;
+  border-radius: 999px;
+  background: hsl(var(--border));
+}
+
+/* Independent activity cue, including before the first page completes. */
+.translation-progress[data-status="running"] .translation-track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--track-color), transparent)
+    -50% 0 / 33% 100% no-repeat;
+  animation: translation-sweep 1.8s steps(44) infinite;
+}
+
+@keyframes translation-sweep {
+  to { background-position: 150% 0; }
+}
+
+.translation-fill {
+  position: relative;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--track-color), var(--tip-color));
+  transition: width 600ms ease;
+}
+
+.translation-marker {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: left 600ms ease;
+  pointer-events: none;
+}
+
+.translation-marker svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.translation-dove {
+  position: absolute;
+  inset: 0;
+  fill: white;
+  stroke: #6488bc;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px #4570a54d);
+  animation: dove-flight 800ms steps(19) infinite alternate;
+}
+
+.dove-wing, .dove-back {
+  transform-origin: 50% 58.33%;
+  will-change: transform;
+  animation: dove-flap 400ms steps(10) infinite alternate;
+}
+
+.dove-back { animation-delay: -80ms; }
+.translation-star, .dark .translation-dove { display: none; }
+.dark .translation-star {
+  display: block;
+  transform-origin: center;
+  will-change: transform;
+  color: var(--tip-color);
+  animation: star-roll 2.4s steps(58) infinite, star-glow 1.2s steps(29) infinite alternate;
+}
+
+.dark .translation-marker::before,
+.dark .translation-marker::after {
+  content: "";
+  position: absolute;
+  background: var(--tip-color);
+  width: 4px;
+  height: 4px;
+  left: -4px;
+  top: 5px;
+  transform: rotate(45deg);
+  animation: star-trail 1.2s steps(29) infinite;
+}
+
+.dark .translation-marker::after {
+  left: -7px;
+  top: 12px;
+  width: 3px;
+  height: 3px;
+  animation-delay: -600ms;
+}
+
+@keyframes translation-finish { to { opacity: 0; } }
+@keyframes dove-flight {
+  from { transform: translateY(-1px); }
+  to { transform: translateY(1px); }
+}
+@keyframes dove-flap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(-0.5); }
+}
+@keyframes star-roll {
+  to { transform: rotate(360deg); }
+}
+@keyframes star-glow {
+  from { filter: drop-shadow(0 0 1px #edbe6870); }
+  to { filter: drop-shadow(0 0 4px #edbe68b0); }
+}
+@keyframes star-trail {
+  from { opacity: .9; }
+  to { opacity: 0; translate: -5px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .translation-progress[data-status="running"] .translation-track::before { animation: none; }
+  .translation-dove, .dark .translation-marker::before, .dark .translation-marker::after { animation: none; }
+  .dove-wing, .dove-back { animation-duration: 1s; }
+  .dark .translation-star { animation-duration: 6s, 3s; }
+  .translation-fill, .translation-marker { transition: none; }
+}
+
