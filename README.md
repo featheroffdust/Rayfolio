@@ -6,6 +6,10 @@ Rayfolio 是一个在本机运行的论文研究工作台。你可以把一组 P
 
 [上传文件清单](docs/github-files.txt) · [编码 Agent 交付说明](docs/agent-handoff.md) · [MIT 许可证](LICENSE)
 
+## 项目来源
+
+Rayfolio 基于 Pepper66 的 [researchMind](https://github.com/Pepper66/researchMind) 二次开发，沿用其论文检索和 Agent 基础，在此基础上扩展了浏览器工作台、PDF 批注与双语翻译、研究笔记和实验方案交付。感谢 Pepper66 的开源工作。
+
 ## 从论文到实验
 
 1. **整理文献**　在 Papers 中导入 PDF 或整个文件夹，按研究主题归类。
@@ -24,12 +28,13 @@ py -3.11 -m venv .venv
 npm ci --prefix frontend
 ```
 
-在根目录新建 `.env`，填入你的模型服务配置。以下为 OpenAI 兼容接口示例，工作台中选择的模型也需要由该服务提供。
+首次配置时，在项目根目录将 [`.env.example`](.env.example) 复制为 `.env`。如果已有 `.env`，直接编辑现有文件。
 
-```dotenv
-OPENAI_API_KEY=replace-with-your-key
-OPENAI_BASE_URL=https://api.openai.com/v1
+```powershell
+Copy-Item -LiteralPath .env.example -Destination .env
 ```
+
+打开 `.env`，将 `OPENAI_API_KEY` 填成你的 API 密钥，并按模型服务商提供的配置填写 `OPENAI_BASE_URL` 和模型名称。真实密钥只填入本地 `.env`。
 
 双击 **启动Rayfolio.bat**，或从 PowerShell 执行以下命令。
 
