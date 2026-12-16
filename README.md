@@ -2,6 +2,8 @@
 **Read. Think. Reproduce.**  
 读懂论文，启发思考，复现实验。
 
+![Rayfolio 功能演示：双语阅读、点击引用核对原文、将对比实验方案交付编码 Agent](docs/rayfolio-demo.gif)
+
 Rayfolio 是一个在本机运行的论文研究工作台。你可以把一组 PDF 整理成专题文件夹，核对模型回答中的原文依据，再把讨论整理为研究笔记或可交付的实验方案。
 
 [上传文件清单](docs/github-files.txt) · [编码 Agent 交付说明](docs/agent-handoff.md) · [MIT 许可证](LICENSE)

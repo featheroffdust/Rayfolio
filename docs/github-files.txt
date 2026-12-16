@@ -72,6 +72,7 @@ docs/agent-handoff.md
 docs/architecture-v0.1.md
 docs/github-files.txt
 docs/quickstart-powershell.md
+docs/rayfolio-demo.gif
 frontend/index.html
 frontend/package-lock.json
 frontend/package.json
