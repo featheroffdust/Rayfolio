@@ -46,6 +46,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\start-workbench.ps1
 
 访问 [工作台](http://127.0.0.1:5173/) 和 [后端接口文档](http://127.0.0.1:8008/docs)。首次建立向量索引可能需要下载 BGE-M3 模型。扫描版论文如需 OCR，请另行安装 Tesseract 和相应语言包。
 
+## 前端字体
+
+仓库不包含本地 TTF 文件。如需使用本地字体，请在项目根目录下创建 `font/` 目录，按下表中的文件名放入字体，然后启动前端或重新构建。
+
+| 文件名 | 用途 |
+| --- | --- |
+| [AnthropicSerifWebText.ttf](https://github.com/LyaQanYi/anthropic-fonts/blob/main/fonts/AnthropicSerifWebText.ttf) | PDF 阅读器侧边栏使用的 Anthropic Serif Web Text，可从左侧链接获取。 |
+| `NotoSansSC-Light.ttf` | 中文备用字体。系统未安装 Noto Sans SC 时，前端会尝试加载此文件。 |
+
+界面的英文和数字默认使用在线加载的 Inter。缺少本地字体时，浏览器会使用备用字体。
+
 ## 验证与排查
 
 - 导入一篇带文字层的 PDF，确认能打开、翻页和定位章节。待索引就绪，询问“论文使用了哪些评估指标？”，核对引用页。
